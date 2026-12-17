@@ -7003,7 +7003,12 @@
                         if (label !== null) {
                             if (!label.id)
                                 label.id = `${item.id}-label`;
-                            item.setAttribute("aria-labelledby", label.id);
+                            if (!item.hasAttribute("aria-label")) {
+                                item.setAttribute("aria-labelledby", label.id);
+                            }
+                            else {
+                                item.removeAttribute("aria-labelledby");
+                            }
                         }
                         if (childGroup(item) && !item.hasAttribute("aria-expanded")) {
                             item.setAttribute("aria-expanded", "true");
